@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faithinator</title>
+    <link rel="shortcut icon" href="tabler--brand-tabler.png" type="image/x-icon">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        body{
+            color: white;
+        }
+
+        .navbar{
+            backdrop-filter: blur(10px);
+        }
+        .section-1{
+            background-color: black;
+            height: 100vh;
+            background-image: url("35efdab7df8e9a074a1f1955e2f9b449.jpg");
+            background-repeat: no-repeat;
+            transition: background-image 10s;
+            background-size: cover;
+            animation: glow 5s normal;
+            background-position: center;
+        }
+
+        
+
+        @keyframes glow {
+            0%{
+                opacity: 1;
+                background-image: none;
+            }
+
+            80%{
+                opacity: 1.2;
+                transition: background-image 10s ease-in;
+            }
+
+            100%{
+                opacity: 1;
+            }
+        }
+
+        .navigate{
+            color: green;
+            border-bottom: 1px solid green;
+            animation: bordercolorchange 6s infinite linear;
+        }
+
+        @keyframes bordercolorchange {
+            0%{
+                border-bottom:2px solid rgb(0, 255, 0, 0.4);
+            }
+           
+            50%{
+                border-bottom:2px solid rgb(0, 255, 0, 0.1);
+            }
+
+            100%{
+                border-bottom:2px solid rgb(0, 255, 0);
+            }
+        }
+
+
+        .viewmore{
+            background-color: rgb(0, 128, 0, 0.4);
+            color: green;
+        }
+
+        .viewmore:hover{
+            background-color: white;
+            border: 1px solid green;
+            color: green;
+        }
+
+        .navigate:first-child:hover{
+            background-color: green;
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            transform: translateY(-1px);
+        }
+
+        .contact-navbtn{
+            border-radius: 20px;
+            box-shadow: 0 0 5px 2px rgb(100, 250, 45);
+            animation: boxcolorchange 2s infinite ease-in-out;
+        }
+
+        .contact-navbtn:hover{
+            transform: translateY(-2px);
+            background-color: white !important;
+            color: green !important;
+        }
+
+        @keyframes boxcolorchange {
+            0%{
+                box-shadow: 0 0 5px 2px rgb(158, 231, 131);
+            }
+
+            10%{
+                box-shadow: 0 0 5px 2px rgb(247, 140, 247);
+            }
+
+            25%{
+                box-shadow: 0 0 5px 2px rgb(214, 120, 120);
+            }
+
+            30%{
+                box-shadow: 0 0 5px 2px rgb(240, 190, 140);
+            }
+
+            50%{
+                box-shadow: 0 0 5px 2px rgb(94, 94, 226);
+            }
+
+            60%{
+                box-shadow: 0 0 5px 2px violet;
+            }
+
+            75%{
+                box-shadow: 0 0 5px 2px rgb(238, 199, 126);
+            }
+
+            85%{
+                box-shadow: 0 0 5px 2px rgb(118, 223, 212);
+            }
+
+            100%{
+                box-shadow: 0 0 5px 2px rgb(255, 255, 137);
+            }
+
+        }
+
+        .sec-block{
+            
+            align-self: center;
+            justify-self: center;
+            height: 100vh;
+        }
+
+        .text-green{
+            color: green;
+        }
+
+        .bg-green{
+            background-color: green;
+            font-weight: 700;
+        }
+        .fess:first-child{
+            font-size: 60px;
+            font-weight: bold
+        }
+
+        .fess:nth-child(2), .fess:nth-child(3){
+            font-size: 40px;
+            font-weight: bold
+        }
+
+        
+        .vmw:hover{
+            background-color: green !important;
+            color: white !important;
+            transform: translateY(-2px);
+        }
+       .contact:hover{
+        background-color: white !important;
+        color: green !important;
+        transform: translateY(-2px);
+       }
+
+
+        .bg-green:hover{
+            background-color: green;
+        }
+
+        .skills{
+
+            animation: changetext 3s infinite ease;
+
+        }
+
+        .tech-icon-box {
+            background-color: rgb(0, 128, 0, 0.2);
+            color:white !important;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+            border: 1px solid transparent;
+            height: 100%;
+        }
+
+        .tech-icon-box:hover {
+            transform: translateY(-5px);
+            border-color: green;
+        }
+
+        .tech-icon-box svg {
+            width: 50px;
+            height: 50px;
+            fill: grey;
+            transition: fill 0.3s;
+            margin-bottom: 15px;
+        }
+        .tech-icon-box:hover svg {
+            fill: white;
+        }
+        
+        .project-card{
+            background-color: rgb(55, 55, 55);
+            border: none;
+            overflow: hidden;
+            transition: transform 0.3s;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: scale(1.02);
+        }
+        .project-card img {
+            height: 200px;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        .project-card:hover img {
+            opacity: 1;
+        }
+
+        .card-title {
+            color: white;
+            font-weight: bold;
+        }
+
+        .badge-tech {
+            background-color: rgba(0, 255, 157, 0.1);
+            color: green;
+            border: 1px solid green;
+        }
+
+        @keyframes changetext {
+            0%{
+                content: normal;
+            }
+
+            50%{
+                content: "web design";
+            }
+
+            100%{
+                content: Web design;
+            }
+        }
+        .text-green-subtle{
+            color: rgb(0, 128, 0);
+            opacity: 0.2;
+        }
+        .section-2{
+            height: auto;
+            position: relative;
+            /* background-color: rgb(182, 255, 182); */
+        }
+
+        .closing-tag{
+            top: 20%;
+            left: 5%;
+            font-size: 5rem;
+            z-index: 0.5;
+            /* transform: scale(-2px);
+            transition: transform 5s ease; */
+            animation: tag-bg 5s infinite linear;
+        }
+
+        .opening-tag{
+            bottom: 20%;
+            right: 20%;
+            font-size: 5rem;
+            z-index: 0.5;
+            /* transform: scale(-2px);
+            transition: transform 2s ease; */
+            animation: tag-bg 5s infinite linear;
+        }
+
+        @keyframes tag-bg{
+            0%{
+                transform: translate(0);
+                transform: rotate(0);
+            }
+
+            25%{
+                transform: translate(20px);
+                transform: rotateX(10%);
+            }
+
+            50% {
+                transform: translate(40px);
+                transform: rotate(20%);
+            } 
+        }
+
+        .about{
+            height: auto;
+        }
+
+        .h-100:first-child{
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* height: 600px; */
+        }
+
+        .about-header{
+            text-align: center;
+            font-weight: 800;
+            align-content: buttom;
+            height: 20%;
+        }
+         
+        .h-100{
+            height: 100%;
+            justify-items: center;
+            align-content: center;
+            /* height: 600px; */
+        }
+        spline-viewer{
+            width: 100%;
+            height: 80%;
+        }
+
+        .about-img{
+            border: 5px solid green;
+            width: 200px;
+            height: 200px;
+            overflow: hidden;
+        }
+
+       .section-2{
+        align-content: center;
+       }
+
+       #contact{
+        background-color: black;
+        background-image: url(manwithtouchlight.jpeg);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+       }
+
+       .button-mail{
+        background-color: rgb(0, 128, 0, 0.2);
+        border: 1px solid rgb(0, 128, 0);
+        color: rgb(0, 128, 0);
+       }
+
+       .social-link {
+            font-size: 1.5rem;
+            color: grey;
+            transition: color 0.3s;
+            margin: 0 10px;
+        }
+
+        .social-link:hover {
+            color: green;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+       .button-mail:hover{
+        background-color: rgb(0, 128, 0);
+        color: white
+       }
+        
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top border border-buttom border-green">
+        <div class="container rounded-3">
+            <a class="navbar-brand text-green fw-bold">
+                FAITH TOLU<span style="color:white">_</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarlinks">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarlinks">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 me-5 ">
+                    <li class="nav-item">
+                        <a class="nav-link p-3 navigate mx-2" href="#about">About me</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link p-3 navigate mx-2" href="#Project">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link p-3 navigate mx-2" href="#Skills">Skills</a>
+                    </li>
+                </ul>
+                 <button class="nav-link btn p-3 bg-green text-light fw-bold contact-navbtn">Contact me</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="section-1  w-100 bg-black mb-5">
+        <div class="container d-md-flex align-items-center justify-content-center ">
+            <div class=" w-100 w-lg-50 sec-block align-content-center justify-item-center">
+                <p class="fess">I'm <span class="fw-bold">Faith Tolu</span></p>
+                <p class="fess">A passionate<span class="fw-bold text-green"> Web Developer</span></p>
+                <p class="fess text-secondary">An Upcoming <span class="fw-bold text-green">Mobile App Developer</span></p>
+                <button class="btn p-3 me-2 bg-light text-green vmw fw-bold my-5">View my work</button>
+                <button class="btn p-3 bg-green text-light contact  my-5">Contact me</button>
+            </div>
+            <div class=" w-lg-50 sec-block d-none d-lg-flex align-items-center">
+                <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.0/build/spline-viewer.js"></script>
+                <spline-viewer url="https://prod.spline.design/bGDD8rvpDEVHHEjK/scene.splinecode"></spline-viewer>
+               <!-- <iframe src='https://my.spline.design/untitled-WX7hoe11vLIWHgUOboXxsh6W/' frameborder='0' width='100%' height='60%' ></iframe> -->
+            </div>
+        </div>
+    </main>
+    <!-- section 2 -->
+    <main class="section-2 w-100">
+        <div class="container"> 
+            <!-- background code -->
+                <b class="closing-tag  position-absolute text-green-subtle"> < / > </b>
+                <b class="opening-tag  position-absolute text-green-subtle">< ></b>
+             <div class=" text-black" id="about">
+                <div class="container about-header w-100">
+                    <h1 class="mb-8 ">About Me</h1>
+                </div>
+                <div class="d-lg-flex align-items-center justify-content-center w-100 mt-5 p-5 about">
+                    <div class="w-100 w-lg-50 h-100">
+                        <img src="IMG_20251008_215743_747.webp" class="rounded-circle about-img w-56 h-56" >
+                    </div>
+                    <div class="w-100 w-lg-50 h-100">
+                        <p>Hi, I’m Faith Tolu, a dedicated Front-end Web Developer with a strong focus on creating clean, responsive, and user-friendly websites. I enjoy turning ideas into simple, functional designs using HTML, CSS, JavaScript, and modern web tools.</p> <br>
+                        <p>I’m committed to continuous learning, improving my skills, and building meaningful digital experiences. My goal is to develop websites that are visually appealing, well-structured, and easy for users to interact with.</p>
+                    </div>
+                </div>
+             </div>
+        </div>
+        
+    </main>
+    <!-- skillls -->
+
+    <main class="section-3 py-5" id="skills">
+        <div class="container">
+            <div class="mb-5">
+                <h2 class="fw-bold text-black">My Toolbox</h2>
+                <p class="text-muted text-black">The technologies and design Tools i use to build.</p>
+            </div>
+         
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="tech-icon-box">
+                    <img src="material-icon-theme--html.svg" alt="html">
+                    <h5 class="text-black">HTML5</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="tech-icon-box">
+                    <img src="skill-icons--css.svg" alt="css">
+                    <h5 class="text-black">CSS3</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="tech-icon-box">
+                    <img src="devicon--bootstrap.svg" alt="js">
+                    <h5 class="text-black">Bootstrap</h5>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="tech-icon-box">
+                        <img src="devicon--github.svg" alt="" width="65px" height="65px" >
+                        <h5 class="text-black">Git & Github</h5>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="tech-icon-box">
+                        <img src="codicon--circle.svg" alt="" width="65px" height="65px">
+                        <h5 class="text-black">VS code</h5>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="tech-icon-box">
+                        <img src="logos--adobe-photoshop.svg" alt="">
+                        <h5 class="text-black">Photoshop</h5>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="tech-icon-box">
+                        <img src="file-icons--coreldraw.svg" alt="" width="65px" height="65px">
+                        <h5 class="text-black">CorelDraw</h5>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="tech-icon-box">
+                        <img src="codicon--circle.svg" alt="spline logo" width="65px" height="65px" class="text-black border border-black">
+                        <h5 class="text-black">Spline</h5>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+    <main id="projects" class="py-5 bg-dark-lighter">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8">
+                    <h2 class="fw-bold text-black">Featured Projects</h2>
+                    <p class="text-muted">Layouts and structures I've built since October 2025.</p>
+                </div>
+            </div>
+        
+
+        <div class="row g-4">
+                <!-- Project 1: Credpal -->
+                <div class="col-md-4">
+                    <div class="card project-card shadow">
+                        <!-- Replace with screenshot of your Credpal clone -->
+                        <img src="images/credpal.png" class="card-img-top" alt="Credpal Clone">
+                        <div class="card-body">
+                            <h5 class="card-title">Credpal Homepage Clone</h5>
+                            <p class="card-text text-gray-subtle small">A pixel-perfect replica of the Credpal fintech homepage using complex CSS layouts.</p>
+                            <div class="mb-3">
+                                <span class="badge rounded-pill badge-tech">HTML Structure</span>
+                                <span class="badge rounded-pill badge-tech">CSS Flexbox</span>
+                                <span class="badge rounded-pill badge-tech">CSS Responsive</span>
+                            </div>
+                            <a href="https://github.com/faithinator-dev/Faithinator-credpal-clone-responsiveness-website.git" class="btn btn-sm btn-outline-light mx-2">View Code</a>
+                            <a href="" class="btn btn-sm btn-outline-light mx-2">View live</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Ludo Board -->
+                <div class="col-md-4">
+                    <div class="card project-card shadow">
+                        <!-- Replace with screenshot of your Ludo Board -->
+                        <img src="images/schoolboard-game.png" class="card-img-top" alt="Ludo Board">
+                        <div class="card-body">
+                            <h5 class="card-title">Digital school game Board</h5>
+                            <p class="card-text text-gray-subtle small">A geometric board game design using advanced HTML Tables</p>
+                            <div class="mb-3">
+                                <span class="badge rounded-pill badge-tech">HTML Tables</span>
+                                <span class="badge rounded-pill badge-tech">Html-5</span>
+                            </div>
+                            <a href="#" class="btn btn-sm btn-outline-light mx-2">View Code</a>
+                            <a href="" class="btn btn-sm btn-outline-light mx-2">View live</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Pinterest Clone -->
+                <div class="col-md-4">
+                    <div class="card project-card shadow">
+                        
+                        <img src="images/risevest.png" class="card-img-top" alt="Pinterest UI">
+                        <div class="card-body">
+                            <h5 class="card-title">Risevest hero-session Layout</h5>
+                            <p class="card-text text-gray-subtle small">Recreating the Responsive navbar and a hero section layout style seen on risevest</p>
+                            <div class="mb-3">
+                                <span class="badge rounded-pill badge-tech">HTML5</span>
+                                <span class="badge rounded-pill badge-tech">CSS</span>
+                                <span class="badge rounded-pill badge-tech">Bootstrap</span>
+                            </div>
+                            <a href="#" class="btn btn-sm btn-outline-light mx-2">View Code</a>
+                            <a href="" class="btn btn-sm btn-outline-light mx-2">View live</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-center align-content-center">
+                    <button class="btn btn-md btn-outline-light viewmore " type="button" >View more</button>
+                </div>
+            </div>
+    </main>
+
+    <main id="contact" class="py-5">
+        <div class="container text-center py-5">
+            <h2 class="fw-bold mb-3">Let's Create Something Awesome</h2>
+            <p class="text-muted mb-4">I am available for Frontend internships and freelance design work.</p>
+            
+            <div class="d-flex justify-content-center gap-4 mb-5">
+                <a href="https://github.com/faithinator-dev" class="social-link"><i class="bi bi-github"></i></a>
+                <a href="https://www.linkedin.com/in/faith-oguntoye-87453238a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link"><i class="bi bi-linkedin"></i></a>
+                <a href="https://x.com/Faithinato38775?t=kf6unPAVy_XDQluQ0A9d-Q&s=09" class="social-link"><i class="bi bi-twitter-x"></i></a>
+                <a href="https://www.instagram.com/faithinator001?utm_source=qr&igsh=MTViY20zdDh0aWplaA==" class="social-link"><i class="bi bi-instagram"></i></a>
+                <a href="https://wa.me/2347046111023" class="social-link"><i class="bi bi-whatsapp"></i></a>
+            </div>
+
+            <a href="mailto:faithinator.faithanic@gmail.com" class="button-mail btn btn-green btn-lg px-5 py-3 rounded-pill">Send Me an Email</a>
+        </div>
+    </main>
+
+    
+ <!-- My Footer -->
+    <footer class="text-center bg-black py-4 border-top border-secondary">
+        <p class="small text-muted mb-0">&copy; 2025 Faith Tolu. Built with Bootstrap 5 nov 21, 2025.</p>
+    </footer>
+    
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+</html>
